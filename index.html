@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -36,11 +36,11 @@
         <label for="courseTitle">Course Title</label>
         <select id="courseTitle">
           <option value="" disabled selected></option>
-          <option value="Artificial Intelligence">Artificial Intelligence</option>
-          <option value="Machine Learning">Machine Learning</option>
-          <option value="Compiler Design">Compiler Design</option>
-          <option value="Computer Networks">Computer Networks</option>
-          <option value="Operating Systems">Operating Systems</option>
+          <option value="Artificial intelligence">Artificial intelligence</option>
+          <option value="Introduction to data science">Introduction to data science</option>
+          <option value="Operating system lab">Operating system lab</option>
+          <option value="Social and professional issues in computing">Social and professional issues in computing</option>
+          <option value="Operating system">Operating system</option>
         </select>
       </div>
 
@@ -83,15 +83,14 @@
         <input type="text" id="studentName">
       </div>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="studentId">Student ID</label>
-          <input type="text" id="studentId">
-        </div>
-        <div class="form-group">
-          <label for="section">Section</label>
-          <input type="text" id="section">
-        </div>
+      <div class="form-group">
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId">
+      </div>
+
+      <div class="form-group">
+        <label for="section">Section</label>
+        <input type="text" id="section">
       </div>
 
       <div class="form-group">
@@ -152,13 +151,14 @@
                 </div>
               </div>
 
-              <!-- Submitted By -->
+              <!-- Submitted By (Section ও Semester আলাদা লাইনে) -->
               <div class="cover-section">
                 <h2 class="section-heading">SUBMITTED BY</h2>
                 <div class="details-block">
                   <p><span class="label">Name:</span> <span id="outStudentName"></span></p>
                   <p><span class="label">ID:</span> <span id="outStudentId"></span></p>
-                  <p><span class="label">Section:</span> <span id="outSection"></span> &nbsp;|&nbsp; <span class="label">Semester:</span> <span id="outSemester"></span></p>
+                  <p><span class="label">Section:</span> <span id="outSection"></span></p>
+                  <p><span class="label">Semester:</span> <span id="outSemester"></span></p>
                   <p>Department of Computer Science and Engineering</p>
                   <p class="university-name">Daffodil International University</p>
                 </div>
@@ -175,12 +175,12 @@
         </div>
 
         <footer class="page-footer">
-          developed by : Md Tain Al Islam Turzo-CSE-241
+          developed by : md tain al islam Turzo. cse 241
         </footer>
       </div>
     </main>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
