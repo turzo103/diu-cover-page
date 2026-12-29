@@ -7,7 +7,7 @@ const courseCodeMap = {
   "Operating Systems": "CSE323"
 };
 
-// Elements
+// Input Elements
 const docType = document.getElementById("docType");
 const courseTitle = document.getElementById("courseTitle");
 const courseCode = document.getElementById("courseCode");
@@ -32,6 +32,26 @@ const outStudentId = document.getElementById("outStudentId");
 const outSection = document.getElementById("outSection");
 const outSemester = document.getElementById("outSemester");
 const outDate = document.getElementById("outDate");
+
+const coverPage = document.getElementById("coverPage");
+const previewArea = document.querySelector(".preview-area");
+
+// Auto-scale A4 Preview for Mobile Screens
+function scalePreviewForMobile() {
+  const screenWidth = window.innerWidth;
+  if (screenWidth < 830) {
+    const availableWidth = screenWidth - 20;
+    const scale = availableWidth / 794;
+    coverPage.style.transform = `scale(${scale})`;
+    previewArea.style.height = `${1123 * scale + 40}px`;
+  } else {
+    coverPage.style.transform = "scale(1)";
+    previewArea.style.height = "auto";
+  }
+}
+
+window.addEventListener("load", scalePreviewForMobile);
+window.addEventListener("resize", scalePreviewForMobile);
 
 // Live Updates
 docType.addEventListener("change", () => {
@@ -84,21 +104,56 @@ submissionDate.addEventListener("change", () => {
   outDate.textContent = `${day}-${month}-${year}`;
 });
 
+// Helper: Temporarily reset scale before capture so mobile exports are full A4 size
+async function captureCoverPage() {
+  const oldTransform = coverPage.style.transform;
+  coverPage.style.transform = "scale(1)";
+
+  const canvas = await html2canvas(coverPage, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: "#ffffff",
+    width: 794,
+    height: 1123,
+    windowWidth: 1024
+  });
+
+  coverPage.style.transform = oldTransform;
+  return canvas;
+}
+
 // Download as PNG
-document.getElementById("downloadPng").addEventListener("click", () => {
-  const coverPage = document.getElementById("coverPage");
-  html2canvas(coverPage, { scale: 3, useCORS: true }).then((canvas) => {
+document.getElementById("downloadPng").addEventListener("click", async () => {
+  const btn = document.getElementById("downloadPng");
+  const originalText = btn.textContent;
+  btn.textContent = "Generating PNG...";
+  btn.disabled = true;
+
+  try {
+    const canvas = await captureCoverPage();
     const link = document.createElement("a");
     link.download = "DIU-Cover-Page.png";
     link.href = canvas.toDataURL("image/png");
+    document.body.appendChild(link);
     link.click();
-  });
+    document.body.removeChild(link);
+  } catch (err) {
+    alert("Could not generate PNG. Please try again.");
+  } finally {
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }
 });
 
 // Download as PDF
-document.getElementById("downloadPdf").addEventListener("click", () => {
-  const coverPage = document.getElementById("coverPage");
-  html2canvas(coverPage, { scale: 3, useCORS: true }).then((canvas) => {
+document.getElementById("downloadPdf").addEventListener("click", async () => {
+  const btn = document.getElementById("downloadPdf");
+  const originalText = btn.textContent;
+  btn.textContent = "Generating PDF...";
+  btn.disabled = true;
+
+  try {
+    const canvas = await captureCoverPage();
     const imgData = canvas.toDataURL("image/png");
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF("p", "mm", "a4");
@@ -106,5 +161,10 @@ document.getElementById("downloadPdf").addEventListener("click", () => {
     const pdfHeight = pdf.internal.pageSize.getHeight();
     pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
     pdf.save("DIU-Cover-Page.pdf");
-  });
+  } catch (err) {
+    alert("Could not generate PDF. Please try again.");
+  } finally {
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }
 });
