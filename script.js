@@ -1,10 +1,10 @@
 // Course Title -> Course Code Auto-mapping
 const courseCodeMap = {
-  "Artificial Intelligence": "CSE316",
-  "Machine Learning": "CSE328",
-  "Compiler Design": "CSE324",
-  "Computer Networks": "CSE326",
-  "Operating Systems": "CSE323"
+  "Artificial intelligence": "CSE316",
+  "Introduction to data science": "CSE328",
+  "Operating system lab": "CSE324",
+  "Social and professional issues in computing": "CSE326",
+  "Operating system": "CSE323"
 };
 
 // Input Elements
