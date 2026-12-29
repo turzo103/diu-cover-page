@@ -1,102 +1,110 @@
-const bindings = [
-  ['docType', 'outDocType'],
-  ['topicName', 'outTopicName'],
-  ['teacherName', 'outTeacherName'],
-  ['teacherDesignation', 'outTeacherDesignation'],
-  ['studentName', 'outStudentName'],
-  ['studentId', 'outStudentId'],
-  ['studentSection', 'outStudentSection'],
-  ['studentSemester', 'outStudentSemester'],
-];
+// Course Title -> Course Code Auto-mapping
+const courseCodeMap = {
+  "Artificial Intelligence": "CSE316",
+  "Machine Learning": "CSE328",
+  "Compiler Design": "CSE324",
+  "Computer Networks": "CSE326",
+  "Operating Systems": "CSE323"
+};
 
-// Live text updates
-bindings.forEach(([inputId, outputId]) => {
-  const input = document.getElementById(inputId);
-  const output = document.getElementById(outputId);
+// Elements
+const docType = document.getElementById("docType");
+const courseTitle = document.getElementById("courseTitle");
+const courseCode = document.getElementById("courseCode");
+const topicName = document.getElementById("topicName");
+const teacherName = document.getElementById("teacherName");
+const designation = document.getElementById("designation");
+const studentName = document.getElementById("studentName");
+const studentId = document.getElementById("studentId");
+const section = document.getElementById("section");
+const semester = document.getElementById("semester");
+const submissionDate = document.getElementById("submissionDate");
 
-  input.addEventListener('input', () => {
-    output.textContent = input.value;
-  });
+// Output Elements
+const outDocType = document.getElementById("outDocType");
+const outCourseCode = document.getElementById("outCourseCode");
+const outCourseTitle = document.getElementById("outCourseTitle");
+const outTopicName = document.getElementById("outTopicName");
+const outTeacherName = document.getElementById("outTeacherName");
+const outDesignation = document.getElementById("outDesignation");
+const outStudentName = document.getElementById("outStudentName");
+const outStudentId = document.getElementById("outStudentId");
+const outSection = document.getElementById("outSection");
+const outSemester = document.getElementById("outSemester");
+const outDate = document.getElementById("outDate");
 
-  if (input.tagName === 'SELECT') {
-    input.addEventListener('change', () => {
-      output.textContent = input.value;
-    });
-  }
+// Live Updates
+docType.addEventListener("change", () => {
+  outDocType.textContent = docType.value || "ASSIGNMENT";
 });
 
-// Auto-fill Course Code based on selected Course Title
-const courseTitleSelect = document.getElementById('courseTitle');
-const courseCodeInput = document.getElementById('courseCode');
-const outCourseTitle = document.getElementById('outCourseTitle');
-const outCourseCode = document.getElementById('outCourseCode');
-
-function syncCourseInfo() {
-  const selectedOption = courseTitleSelect.options[courseTitleSelect.selectedIndex];
-  if (!selectedOption || !selectedOption.value) {
-    courseCodeInput.value = '';
-    outCourseTitle.textContent = '';
-    outCourseCode.textContent = '';
-    return;
-  }
-  const title = selectedOption.value;
-  const code = selectedOption.getAttribute('data-code') || '';
-
-  courseCodeInput.value = code;
-  outCourseTitle.textContent = title;
+courseTitle.addEventListener("change", () => {
+  const selected = courseTitle.value;
+  outCourseTitle.textContent = selected;
+  const code = courseCodeMap[selected] || "";
+  courseCode.value = code;
   outCourseCode.textContent = code;
-}
+});
 
-courseTitleSelect.addEventListener('change', syncCourseInfo);
-syncCourseInfo();
+topicName.addEventListener("input", () => {
+  outTopicName.textContent = topicName.value;
+});
 
-// Format date as DD/MM/YYYY
-const dateInput = document.getElementById('submissionDate');
-const dateOutput = document.getElementById('outSubmissionDate');
+teacherName.addEventListener("input", () => {
+  outTeacherName.textContent = teacherName.value;
+});
 
-function updateDate() {
-  if (!dateInput.value) {
-    dateOutput.textContent = '';
+designation.addEventListener("change", () => {
+  outDesignation.textContent = designation.value;
+});
+
+studentName.addEventListener("input", () => {
+  outStudentName.textContent = studentName.value;
+});
+
+studentId.addEventListener("input", () => {
+  outStudentId.textContent = studentId.value;
+});
+
+section.addEventListener("input", () => {
+  outSection.textContent = section.value;
+});
+
+semester.addEventListener("change", () => {
+  outSemester.textContent = semester.value;
+});
+
+// Date Format: DD-MM-YYYY
+submissionDate.addEventListener("change", () => {
+  if (!submissionDate.value) {
+    outDate.textContent = "";
     return;
   }
-  const [year, month, day] = dateInput.value.split('-');
-  dateOutput.textContent = `${day}-${month}-${year}`;
-}
-
-dateInput.addEventListener('input', updateDate);
-updateDate();
+  const [year, month, day] = submissionDate.value.split("-");
+  outDate.textContent = `${day}-${month}-${year}`;
+});
 
 // Download as PNG
-document.getElementById('downloadImgBtn').addEventListener('click', async () => {
-  const coverPage = document.getElementById('coverPage');
-  const canvas = await html2canvas(coverPage, {
-    scale: 2,
-    useCORS: true,
-    backgroundColor: '#ffffff',
+document.getElementById("downloadPng").addEventListener("click", () => {
+  const coverPage = document.getElementById("coverPage");
+  html2canvas(coverPage, { scale: 3, useCORS: true }).then((canvas) => {
+    const link = document.createElement("a");
+    link.download = "DIU-Cover-Page.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
   });
-
-  const link = document.createElement('a');
-  link.download = `DIU-Cover-Page-${document.getElementById('courseCode').value || 'Document'}.png`;
-  link.href = canvas.toDataURL('image/png');
-  link.click();
 });
 
-// Download as A4 PDF
-document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
-  const { jsPDF } = window.jspdf;
-  const coverPage = document.getElementById('coverPage');
-
-  const canvas = await html2canvas(coverPage, {
-    scale: 2,
-    useCORS: true,
-    backgroundColor: '#ffffff',
+// Download as PDF
+document.getElementById("downloadPdf").addEventListener("click", () => {
+  const coverPage = document.getElementById("coverPage");
+  html2canvas(coverPage, { scale: 3, useCORS: true }).then((canvas) => {
+    const imgData = canvas.toDataURL("image/png");
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
+    pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+    pdf.save("DIU-Cover-Page.pdf");
   });
-
-  const imgData = canvas.toDataURL('image/png');
-  const pdf = new jsPDF('p', 'mm', 'a4');
-  const pdfWidth = pdf.internal.pageSize.getWidth();
-  const pdfHeight = pdf.internal.pageSize.getHeight();
-
-  pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-  pdf.save(`DIU-Cover-Page-${document.getElementById('courseCode').value || 'Document'}.pdf`);
 });
