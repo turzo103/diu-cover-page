@@ -20,6 +20,7 @@ body {
   font-family: var(--font-body);
   background-color: var(--bg-app);
   color: var(--text-dark);
+  overflow-x: hidden;
 }
 
 .app-container {
@@ -40,6 +41,7 @@ body {
   overflow-y: auto;
   position: sticky;
   top: 0;
+  flex-shrink: 0;
 }
 
 .sidebar-header h2 {
@@ -96,12 +98,14 @@ input, select {
   border: 1.5px solid #d1d5db;
   border-radius: 8px;
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-dark);
   background-color: #f9fafb;
   outline: none;
   transition: all 0.25s ease;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* শুধু Dropdown (select) এর জন্য DIU Green বর্ডার ও শ্যাডো */
@@ -109,6 +113,11 @@ select {
   border-color: var(--diu-green);
   box-shadow: 0 4px 12px rgba(56, 161, 70, 0.22);
   cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338a146' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  padding-right: 34px;
 }
 
 select:hover {
@@ -123,7 +132,6 @@ select:focus {
               0 6px 16px rgba(56, 161, 70, 0.3);
 }
 
-/* সাধারণ ইনপুট ফিল্ডের জন্য */
 input:hover {
   border-color: #9ca3af;
 }
@@ -170,9 +178,9 @@ input[readonly] {
               background-position 0.45s ease;
   background-size: 200% auto;
   z-index: 1;
+  touch-action: manipulation;
 }
 
-/* Glass Shimmer Sweep */
 .btn::before {
   content: '';
   position: absolute;
@@ -180,19 +188,13 @@ input[readonly] {
   left: -120%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent,
-    rgba(255, 255, 255, 0.45),
-    transparent
-  );
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.45), transparent);
   transform: skewX(-20deg);
   transition: left 0.65s ease;
   z-index: 2;
   pointer-events: none;
 }
 
-/* Subtle Inner Highlight Ring */
 .btn::after {
   content: '';
   position: absolute;
@@ -207,7 +209,7 @@ input[readonly] {
 }
 
 .btn:hover {
-  transform: translateY(-4px) scale(1.02);
+  transform: translateY(-3px) scale(1.02);
   background-position: right center;
 }
 
@@ -216,38 +218,14 @@ input[readonly] {
   transition-duration: 0.1s;
 }
 
-/* PDF Button (Royal Blue Gradient + Glow) */
 .btn-primary {
-  background-image: linear-gradient(
-    135deg,
-    var(--diu-blue) 0%,
-    #1d6fe8 50%,
-    var(--diu-blue-dark) 100%
-  );
-  box-shadow: 0 6px 16px rgba(12, 77, 162, 0.3),
-              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background-image: linear-gradient(135deg, var(--diu-blue) 0%, #1d6fe8 50%, var(--diu-blue-dark) 100%);
+  box-shadow: 0 6px 16px rgba(12, 77, 162, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.btn-primary:hover {
-  box-shadow: 0 12px 26px rgba(12, 77, 162, 0.45),
-              0 0 14px rgba(29, 111, 232, 0.35);
-}
-
-/* PNG Button (Emerald Green Gradient + Glow) */
 .btn-secondary {
-  background-image: linear-gradient(
-    135deg,
-    var(--diu-green) 0%,
-    #45c956 50%,
-    var(--diu-green-dark) 100%
-  );
-  box-shadow: 0 6px 16px rgba(56, 161, 70, 0.3),
-              inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-
-.btn-secondary:hover {
-  box-shadow: 0 12px 26px rgba(56, 161, 70, 0.45),
-              0 0 14px rgba(69, 201, 86, 0.35);
+  background-image: linear-gradient(135deg, var(--diu-green) 0%, #45c956 50%, var(--diu-green-dark) 100%);
+  box-shadow: 0 6px 16px rgba(56, 161, 70, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 /* ===========================
@@ -262,9 +240,9 @@ input[readonly] {
   overflow-x: auto;
 }
 
-/* Exact A4 Dimensions (794px x 1123px at 96dpi) */
 .a4-page {
   width: 794px;
+  min-width: 794px;
   height: 1123px;
   background: #ffffff;
   padding: 36px 38px 28px;
@@ -275,7 +253,6 @@ input[readonly] {
   position: relative;
 }
 
-/* Premium Double Border */
 .border-outer {
   flex: 1;
   border: 3.5px solid var(--diu-blue);
@@ -295,7 +272,6 @@ input[readonly] {
   overflow: hidden;
 }
 
-/* Watermark */
 .watermark {
   position: absolute;
   top: 50%;
@@ -314,7 +290,6 @@ input[readonly] {
   object-fit: contain;
 }
 
-/* Page Content (Centered) */
 .page-content {
   position: relative;
   z-index: 1;
@@ -325,7 +300,6 @@ input[readonly] {
   gap: 32px;
 }
 
-/* Top Typographic Logo */
 .logo-header {
   width: 100%;
   display: flex;
@@ -371,7 +345,6 @@ input[readonly] {
   color: var(--diu-green);
 }
 
-/* Sections & Bold Stylish Headings */
 .cover-section {
   width: 100%;
 }
@@ -414,7 +387,6 @@ input[readonly] {
   margin-top: 2px;
 }
 
-/* Date Pill */
 .date-wrapper {
   margin-top: 10px;
 }
@@ -431,7 +403,6 @@ input[readonly] {
   box-shadow: 0 4px 12px rgba(12, 77, 162, 0.08);
 }
 
-/* Footer */
 .page-footer {
   text-align: center;
   font-size: 12px;
@@ -441,14 +412,51 @@ input[readonly] {
   letter-spacing: 0.4px;
 }
 
-/* Responsive for smaller screens */
+/* ===========================
+   Mobile & Tablet Responsive
+=========================== */
 @media (max-width: 1180px) {
   .app-container {
     flex-direction: column;
   }
+
   .sidebar {
     width: 100%;
     height: auto;
     position: relative;
+    border-right: none;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  .preview-area {
+    padding: 20px 10px;
+    width: 100%;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .a4-page {
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    padding: 18px 16px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 14px 16px;
+    font-size: 13px;
   }
 }
