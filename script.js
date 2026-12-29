@@ -126,7 +126,7 @@ async function captureCoverPage() {
 document.getElementById("downloadPng").addEventListener("click", async () => {
   const btn = document.getElementById("downloadPng");
   const originalText = btn.textContent;
-  btn.textContent = "Generating PNG...";
+  btn.textContent = "Generating Image...";
   btn.disabled = true;
 
   try {
