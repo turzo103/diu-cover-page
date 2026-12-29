@@ -1,0 +1,454 @@
+:root {
+  --diu-blue: #0c4da2;
+  --diu-blue-dark: #083570;
+  --diu-green: #38a146;
+  --diu-green-dark: #287a33;
+  --text-dark: #111827;
+  --text-muted: #4b5563;
+  --bg-app: #eef2f6;
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-app);
+  color: var(--text-dark);
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===========================
+   Sidebar Form
+=========================== */
+.sidebar {
+  width: 370px;
+  background: #ffffff;
+  padding: 26px 24px;
+  border-right: 1px solid #e2e8f0;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04);
+  height: 100vh;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar-header h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--diu-blue);
+  letter-spacing: -0.3px;
+}
+
+.sidebar-header p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  margin-bottom: 20px;
+}
+
+.form-section-title {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--diu-green);
+  margin: 20px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #374151;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+  background-color: #f9fafb;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+/* শুধু Dropdown (select) এর জন্য DIU Green বর্ডার ও শ্যাডো */
+select {
+  border-color: var(--diu-green);
+  box-shadow: 0 4px 12px rgba(56, 161, 70, 0.22);
+  cursor: pointer;
+}
+
+select:hover {
+  border-color: var(--diu-green-dark);
+  box-shadow: 0 6px 16px rgba(56, 161, 70, 0.35);
+}
+
+select:focus {
+  background-color: #ffffff;
+  border-color: var(--diu-green);
+  box-shadow: 0 0 0 3px rgba(56, 161, 70, 0.22),
+              0 6px 16px rgba(56, 161, 70, 0.3);
+}
+
+/* সাধারণ ইনপুট ফিল্ডের জন্য */
+input:hover {
+  border-color: #9ca3af;
+}
+
+input:focus {
+  background-color: #ffffff;
+  border-color: var(--diu-blue);
+  box-shadow: 0 0 0 3px rgba(12, 77, 162, 0.14);
+}
+
+input[readonly] {
+  background-color: #eef2f6;
+  color: var(--diu-blue);
+  font-weight: 700;
+  cursor: not-allowed;
+  border-color: #cbd5e1;
+}
+
+/* ===========================
+   Premium Animated Buttons
+=========================== */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.btn {
+  flex: 1;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background-position 0.45s ease;
+  background-size: 200% auto;
+  z-index: 1;
+}
+
+/* Glass Shimmer Sweep */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Subtle Inner Highlight Ring */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  left: 140%;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  background-position: right center;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.96);
+  transition-duration: 0.1s;
+}
+
+/* PDF Button (Royal Blue Gradient + Glow) */
+.btn-primary {
+  background-image: linear-gradient(
+    135deg,
+    var(--diu-blue) 0%,
+    #1d6fe8 50%,
+    var(--diu-blue-dark) 100%
+  );
+  box-shadow: 0 6px 16px rgba(12, 77, 162, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 26px rgba(12, 77, 162, 0.45),
+              0 0 14px rgba(29, 111, 232, 0.35);
+}
+
+/* PNG Button (Emerald Green Gradient + Glow) */
+.btn-secondary {
+  background-image: linear-gradient(
+    135deg,
+    var(--diu-green) 0%,
+    #45c956 50%,
+    var(--diu-green-dark) 100%
+  );
+  box-shadow: 0 6px 16px rgba(56, 161, 70, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 12px 26px rgba(56, 161, 70, 0.45),
+              0 0 14px rgba(69, 201, 86, 0.35);
+}
+
+/* ===========================
+   Preview Area & A4 Page
+=========================== */
+.preview-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px;
+  overflow-x: auto;
+}
+
+/* Exact A4 Dimensions (794px x 1123px at 96dpi) */
+.a4-page {
+  width: 794px;
+  height: 1123px;
+  background: #ffffff;
+  padding: 36px 38px 28px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* Premium Double Border */
+.border-outer {
+  flex: 1;
+  border: 3.5px solid var(--diu-blue);
+  padding: 7px;
+  position: relative;
+  display: flex;
+}
+
+.border-inner {
+  flex: 1;
+  border: 1.8px solid var(--diu-green);
+  padding: 40px 44px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Watermark */
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 440px;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  text-align: center;
+}
+
+.watermark img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Page Content (Centered) */
+.page-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+}
+
+/* Top Typographic Logo */
+.logo-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.typo-logo {
+  max-width: 390px;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.fallback-typo {
+  line-height: 1.05;
+  text-align: center;
+}
+
+.fallback-typo .diu-blue {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--diu-blue);
+  font-style: italic;
+}
+
+.fallback-typo .diu-mid {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+}
+
+.fallback-typo .diu-green {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--diu-green);
+}
+
+/* Sections & Bold Stylish Headings */
+.cover-section {
+  width: 100%;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--diu-blue);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 14px;
+  padding-bottom: 5px;
+  border-bottom: 3px solid var(--diu-green);
+}
+
+.main-title {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  margin-bottom: 18px;
+}
+
+.details-block {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: var(--text-dark);
+}
+
+.details-block .label {
+  font-weight: 800;
+  color: var(--diu-blue);
+}
+
+.university-name {
+  font-weight: 700;
+  color: var(--diu-green);
+  margin-top: 2px;
+}
+
+/* Date Pill */
+.date-wrapper {
+  margin-top: 10px;
+}
+
+.date-pill {
+  display: inline-block;
+  padding: 11px 30px;
+  border: 2px solid var(--diu-blue);
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(12, 77, 162, 0.08);
+}
+
+/* Footer */
+.page-footer {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 10px;
+  letter-spacing: 0.4px;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 1180px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+}

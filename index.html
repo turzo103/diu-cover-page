@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIU Cover Page Generator</title>
+
+  <!-- Premium Bold Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Libraries for Image & PDF Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Left Side: Control Panel / Form -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>DIU Cover Page Studio</h2>
+        <p>Fill in your details for live preview</p>
+      </div>
+
+      <form id="coverForm">
+        <!-- Document Type Dropdown -->
+        <div class="form-group">
+          <label for="docType">Document Type</label>
+          <select id="docType">
+            <option value="ASSIGNMENT" selected>Assignment</option>
+            <option value="LAB REPORT">Lab Report</option>
+            <option value="PROJECT REPORT">Project Report</option>
+            <option value="TERM PAPER">Term Paper</option>
+            <option value="PRESENTATION">Presentation</option>
+            <option value="THESIS REPORT">Thesis Report</option>
+          </select>
+        </div>
+
+        <h3 class="form-section-title">Course Information</h3>
+        <div class="form-group">
+          <label for="courseTitle">Course Title</label>
+          <select id="courseTitle">
+            <option value="" data-code="" selected disabled>Select a course</option>
+            <option value="Artificial intelligence" data-code="CSE316">Artificial intelligence</option>
+            <option value="Introduction to data science" data-code="CSE328">Introduction to data science</option>
+            <option value="Operating system lab" data-code="CSE324">Operating system lab</option>
+            <option value="Social and professional issues in computing" data-code="CSE326">Social and professional issues in computing</option>
+            <option value="Operating system" data-code="CSE323">Operating system</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="courseCode">Course Code (Auto)</label>
+          <input type="text" id="courseCode" placeholder="Auto-filled" value="" readonly />
+        </div>
+        <div class="form-group">
+          <label for="topicName">Topic Name</label>
+          <input type="text" id="topicName" placeholder="Enter topic name" value="" />
+        </div>
+
+        <h3 class="form-section-title">Submitted To</h3>
+        <div class="form-group">
+          <label for="teacherName">Name</label>
+          <input type="text" id="teacherName" placeholder="Enter teacher's name" value="" />
+        </div>
+        <div class="form-group">
+          <label for="teacherDesignation">Designation</label>
+          <select id="teacherDesignation">
+            <option value="" selected disabled>Select designation</option>
+            <option value="Lecturer">Lecturer</option>
+            <option value="Lecturer (Senior Scale)">Lecturer (Senior Scale)</option>
+            <option value="Assistant Professor">Assistant Professor</option>
+            <option value="Associate Professor">Associate Professor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="teacherDept">Department (Fixed)</label>
+          <input type="text" id="teacherDept" value="Computer Science and Engineering" readonly />
+        </div>
+
+        <h3 class="form-section-title">Submitted By</h3>
+        <div class="form-group">
+          <label for="studentName">Name</label>
+          <input type="text" id="studentName" placeholder="Enter your full name" value="" />
+        </div>
+        <div class="form-group">
+          <label for="studentId">ID</label>
+          <input type="text" id="studentId" placeholder="Enter your ID" value="" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentSection">Section</label>
+            <input type="text" id="studentSection" placeholder="Section" value="" />
+          </div>
+          <div class="form-group">
+            <label for="studentSemester">Semester</label>
+            <select id="studentSemester">
+              <option value="Spring 2027" selected>Spring 2027</option>
+              <option value="Summer 2027">Summer 2027</option>
+              <option value="Fall 2027">Fall 2027</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="studentDept">Department (Fixed)</label>
+          <input type="text" id="studentDept" value="Computer Science and Engineering" readonly />
+        </div>
+
+        <h3 class="form-section-title">Submission Date</h3>
+        <div class="form-group">
+          <label for="submissionDate">Date of Submission</label>
+          <input type="date" id="submissionDate" value="" />
+        </div>
+
+        <!-- Premium Animated Download Buttons -->
+        <div class="action-buttons">
+          <button type="button" id="downloadPdfBtn" class="btn btn-primary">Download PDF</button>
+          <button type="button" id="downloadImgBtn" class="btn btn-secondary">Download PNG</button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Right Side: Live A4 Preview -->
+    <main class="preview-area">
+      <div id="coverPage" class="a4-page">
+        <!-- Premium Double Border Frame -->
+        <div class="border-outer">
+          <div class="border-inner">
+            <!-- Watermark (Main Crest Logo) -->
+            <div class="watermark">
+              <img src="images/diu-crest.png" alt="DIU Watermark" onerror="this.style.display='none'" />
+            </div>
+
+            <!-- Content Wrapper (Centered) -->
+            <div class="page-content">
+              <!-- Top Typographic Logo Only -->
+              <header class="logo-header">
+                <img src="images/diu-typo.png" alt="Daffodil International University" class="typo-logo" onerror="this.style.display='none'; document.getElementById('fallbackTypo').style.display='block';" />
+                <div id="fallbackTypo" class="fallback-typo" style="display: none;">
+                  <span class="diu-blue">Daffodil</span>
+                  <span class="diu-mid">International</span>
+                  <span class="diu-green">University</span>
+                </div>
+              </header>
+
+              <!-- Document Type Section -->
+              <section class="cover-section doc-section">
+                <h1 id="outDocType" class="section-heading main-title">ASSIGNMENT</h1>
+                <div class="details-block">
+                  <p><span class="label">Course Code:</span> <span id="outCourseCode"></span></p>
+                  <p><span class="label">Course Title:</span> <span id="outCourseTitle"></span></p>
+                  <p><span class="label">Topic Name:</span> <span id="outTopicName"></span></p>
+                </div>
+              </section>
+
+              <!-- Submitted To Section -->
+              <section class="cover-section">
+                <h2 class="section-heading">Submitted To</h2>
+                <div class="details-block">
+                  <p><span class="label">Name:</span> <span id="outTeacherName"></span></p>
+                  <p><span class="label">Designation:</span> <span id="outTeacherDesignation"></span></p>
+                  <p>Department of Computer Science and Engineering</p>
+                  <p class="university-name">Daffodil International University</p>
+                </div>
+              </section>
+
+              <!-- Submitted By Section -->
+              <section class="cover-section">
+                <h2 class="section-heading">Submitted By</h2>
+                <div class="details-block">
+                  <p><span class="label">Name:</span> <span id="outStudentName"></span></p>
+                  <p><span class="label">ID:</span> <span id="outStudentId"></span></p>
+                  <p><span class="label">Section:</span> <span id="outStudentSection"></span></p>
+                  <p><span class="label">Semester:</span> <span id="outStudentSemester">Spring 2027</span></p>
+                  <p>Department of Computer Science and Engineering</p>
+                  <p class="university-name">Daffodil International University</p>
+                </div>
+              </section>
+
+              <!-- Date of Submission Pill -->
+              <div class="date-wrapper">
+                <div class="date-pill">
+                  Date of Submission: <span id="outSubmissionDate"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+          Developed by : Md Tain Al Islam Turzo-CSE-241
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
